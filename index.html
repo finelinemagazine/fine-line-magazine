@@ -1,1 +1,473 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINE LINE — Celebrity & Culture</title>
+
+<style>
+:root {
+  --lime: #c4e58b;
+  --paper: #f5f4ed;
+  --ink: #171914;
+  --muted: #77796e;
+  --line: #d8d9ce;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+}
+
+.topline {
+  height: 5px;
+  background: var(--lime);
+}
+
+header {
+  padding: 25px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-size: clamp(42px, 8vw, 80px);
+  font-weight: 900;
+  letter-spacing: -6px;
+  color: #b8dc7d;
+}
+
+.edition {
+  font-size: 12px;
+  text-align: right;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+nav {
+  padding: 18px 6%;
+  display: flex;
+  gap: 25px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+main {
+  max-width: 1300px;
+  margin: auto;
+  padding: 45px 6% 80px;
+}
+
+/* CAPA */
+
+.cover {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+  margin-bottom: 75px;
+}
+
+.cover img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+
+.cover-title {
+  font-family: Georgia, serif;
+  font-size: clamp(45px, 7vw, 85px);
+  font-weight: normal;
+  line-height: 0.95;
+}
+
+/* SEÇÕES */
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 15px;
+  margin-bottom: 30px;
+}
+
+.section-title h2 {
+  font-family: Georgia, serif;
+  font-size: 43px;
+  font-weight: normal;
+  margin: 0;
+}
+
+.section-title span {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* NOTÍCIAS */
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px 25px;
+  margin-bottom: 85px;
+}
+
+.news-card {
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 22px;
+}
+
+.news-card img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+  margin-bottom: 18px;
+}
+
+.tag {
+  color: #718c4a;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.news-card h3 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: normal;
+  line-height: 1.1;
+  margin: 10px 0;
+}
+
+.news-card p {
+  color: #55584f;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* EXCLUSIVO */
+
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+  margin: 75px 0;
+}
+
+.feature img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  display: block;
+}
+
+.feature h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 5vw, 60px);
+  font-weight: normal;
+  line-height: 1.05;
+}
+
+/* PERFIS */
+
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.person img {
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+  display: block;
+}
+
+.person h3 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: normal;
+  margin: 13px 0 6px;
+}
+
+.person p {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* RODAPÉ */
+
+footer {
+  background: #1d2119;
+  color: white;
+  padding: 35px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+footer strong {
+  font-size: 35px;
+  letter-spacing: -3px;
+  color: var(--lime);
+}
+
+footer small {
+  color: #c5c8bd;
+}
+
+/* CELULAR */
+
+@media (max-width: 760px) {
+
+  header {
+    padding: 22px 5%;
+  }
+
+  .brand {
+    font-size: 43px;
+    letter-spacing: -4px;
+  }
+
+  .cover {
+    grid-template-columns: 1fr;
+  }
+
+  .cover-title {
+    font-size: 55px;
+  }
+
+  .news-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 15px;
+  }
+
+  .news-card h3 {
+    font-size: 22px;
+  }
+
+  .people-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 15px;
+  }
+
+  .feature {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title h2 {
+    font-size: 32px;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 430px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .news-card img {
+    aspect-ratio: 5/4;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topline"></div>
+
+<header>
+  <div class="brand">FINE LINE</div>
+  <div class="edition">
+    July 2027<br>
+    Celebrity · Culture · Music
+  </div>
+</header>
+
+<nav>
+  <a href="#inicio">Início</a>
+  <a href="#noticias">Notícias</a>
+  <a href="#destaque">Exclusivo</a>
+  <a href="#perfis">Perfis</a>
+</nav>
+
+<main id="inicio">
+
+<section class="cover">
+  <img src="assets/calypso.jpg" alt="Calypso">
+
+  <div>
+    <div class="tag">July 2027 · Fine Line</div>
+    <h1 class="cover-title">FINE<br>LINE</h1>
+  </div>
+</section>
+
+<section id="noticias">
+
+  <div class="section-title">
+    <h2>Últimas notícias</h2>
+    <span>July 2027</span>
+  </div>
+
+  <div class="news-grid">
+
+    <article class="news-card">
+      <img src="assets/calypso.jpg" alt="Calypso">
+      <div class="tag">Relacionamentos</div>
+      <h3>Problemas no paraíso?</h3>
+      <p>Depois de três anos casada, Calypso fala como está o seu relacionamento com Léo Valdez. A atriz tem muito a dizer!</p>
+    </article>
+
+    <article class="news-card">
+      <img src="assets/naomi.jpg" alt="Naomi Solace">
+      <div class="tag">Música</div>
+      <h3>Envelhecendo como vinho</h3>
+      <p>Naomi Solace relembra sua trajetória na música e destaca: “Idade é só um número”.</p>
+    </article>
+
+    <article class="news-card">
+      <img src="assets/charles.jpg" alt="Charles Beckendorf">
+      <div class="tag">Celebridades</div>
+      <h3>Como anda o coração?</h3>
+      <p>O jogador revela aspectos de sua vida amorosa e sua relação com a espiritualidade.</p>
+    </article>
+
+    <article class="news-card">
+      <img src="assets/percy.jpg" alt="Percy Jackson">
+      <div class="tag">Flagra</div>
+      <h3>Percy sem juízo Jackson</h3>
+      <p>O vocalista dos Halfbloods postou em seu Instagram algumas fotos interessantes em um momento de bebedeira. Confira!</p>
+    </article>
+
+    <article class="news-card">
+      <img src="assets/percy.jpg" alt="Percy Jackson">
+      <div class="tag">Celebridades</div>
+      <h3>Percy baladeiro Jackson?</h3>
+      <p>Mais uma vez Percy Jackson, o vocalista dos Halfbloods, é visto em boate no centro de Nova York.</p>
+    </article>
+
+    <article class="news-card">
+      <img src="assets/medusa.jpg" alt="Medusa">
+      <div class="tag">Entrevista exclusiva</div>
+      <h3>Sob os holofotes</h3>
+      <p>Medusa concede entrevista exclusiva e fala sobre como lida com a fama: “querem minha cabeça”.</p>
+    </article>
+
+    <article class="news-card">
+      <img src="assets/percy.jpg" alt="Percy Jackson">
+      <div class="tag">Polêmica</div>
+      <h3>Alguém chame um assessor de imprensa!</h3>
+      <p>O vocalista dos Halfbloods, Percy Jackson, foi visto brigando com paparazzi na noite de ontem. Confira!</p>
+    </article>
+
+    <article class="news-card">
+      <img src="assets/medusa.jpg" alt="Medusa">
+      <div class="tag">Redes sociais</div>
+      <h3>Os Halfbloods</h3>
+      <p>Os queridinhos do momento fazem uma postagem interessante no Instagram. Confira!</p>
+    </article>
+
+    <article class="news-card">
+      <img src="assets/trends.jpg" alt="Moda">
+      <div class="tag">Estilo</div>
+      <h3>Conheça as novas tendências para o próximo verão!</h3>
+    </article>
+
+  </div>
+</section>
+
+<section id="destaque" class="feature">
+
+  <img src="assets/divorce.jpg" alt="Casal">
+
+  <div>
+    <div class="tag">Exclusivo</div>
+    <h2>Casal se divorcia e pede anulação do processo duas horas depois.</h2>
+  </div>
+
+</section>
+
+<section id="perfis">
+
+  <div class="section-title">
+    <h2>Conheça os nomes</h2>
+    <span>Halfbloods</span>
+  </div>
+
+  <div class="people-grid">
+
+    <article class="person">
+      <img src="assets/luke.jpg" alt="Luke Castellan">
+      <h3>Luke Castellan</h3>
+      <p>28 anos · Guitarrista dos Halfbloods</p>
+    </article>
+
+    <article class="person">
+      <img src="assets/grover.jpg" alt="Grover Underwood">
+      <h3>Grover Underwood</h3>
+      <p>26 anos · Baixista dos Halfbloods</p>
+    </article>
+
+    <article class="person">
+      <img src="assets/tyson.jpg" alt="Tyson Jackson">
+      <h3>Tyson Jackson</h3>
+      <p>30 anos · Baterista dos Halfbloods</p>
+    </article>
+
+    <article class="person">
+      <img src="assets/percy.jpg" alt="Percy Jackson">
+      <h3>Percy Jackson</h3>
+      <p>25 anos · Vocalista dos Halfbloods</p>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>FINE LINE</strong>
+  <small>July 2027 · Celebrity · Culture · Music</small>
+</footer>
+
+</body>
+</html>
